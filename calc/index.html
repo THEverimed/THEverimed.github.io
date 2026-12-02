@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة الهيئة — نسبة درجة SMLE والموزونة | Verimed</title>
+<meta name="description" content="اكتب درجتك في الـSMLE وتطلع لك نسبتك على طول، واحسب موزونتك التقديرية للبورد السعودي بأوزان دليل المفاضلة 2026. مجانية وبدون تسجيل.">
+<meta property="og:title" content="حاسبة الهيئة — احسب نسبتك من درجتك">
+<meta property="og:description" content="اكتب درجتك في الـSMLE وتطلع لك نسبتك على طول، ومعها موزونتك للبورد. مجانية وبدون تسجيل.">
+<meta property="og:image" content="https://verimed.app/calc/og.png">
+<meta property="og:url" content="https://verimed.app/calc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E7D7B">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2E7D7B;--ok:#1E7F4F;--bad:#C0392B;--text:#132026;--muted:#5C6A79;--line:#DCE4E7;--bg:#F6F7F7;--card:#fff;--soft:#EEF6F4;--s2:#F0F3F4;--en:'Inter','Readex Pro',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--text:#F1F5F7;--muted:#9AA8B4;--line:#26343B;--bg:#0E1519;--card:#141F24;--soft:#16302E;--s2:#1A262C}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Readex Pro',system-ui,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+header a{color:inherit;text-decoration:none}
+.go{background:var(--p);color:#fff!important;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px}
+h1{margin:4px 0 2px;text-align:center;color:var(--p);font-size:26px}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:inherit}
+.tab.on{background:var(--p);border-color:var(--p);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f span{display:block;margin-bottom:6px}
+.in{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;background:var(--card);color:inherit;direction:ltr;text-align:left;font-family:var(--en)}
+.in:focus{outline:2px solid var(--p);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.eq{color:var(--p);font-size:22px;padding-bottom:12px}
+.g3{display:grid;grid-template-columns:1.3fr .7fr;gap:10px;margin-bottom:10px}
+.out{text-align:center;margin-top:14px;font-weight:700;min-height:10px}
+.big{font-size:52px;font-weight:800;font-family:var(--en);line-height:1.1;color:var(--ok)}
+.big.bad{color:var(--bad)}.big.p{color:var(--p)}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.pf{display:grid;gap:7px;margin:6px 0 4px}
+.pf label{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.pf b{margin-inline-start:auto;color:var(--p);font-family:var(--en)}
+.pf input{accent-color:var(--p);width:17px;height:17px;flex:none}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.parts div{background:var(--s2);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.parts span{font-size:12px;color:var(--muted)}.parts b{font-family:var(--en);font-size:16px}.parts small{font-size:11.5px;color:var(--muted);font-family:var(--en)}
+.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.8}
+.cta{margin-top:18px;background:var(--soft);border-radius:18px;padding:16px;text-align:center}
+.cta b{display:block;font-size:15.5px;margin-bottom:4px}
+.cta p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.cta a{display:inline-block;background:var(--p);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:14px;margin:3px}
+.cta a.l{background:var(--card);color:var(--p);border:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+footer a{color:var(--p)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="https://verimed.app" aria-label="Verimed"><span data-logo="word" data-h="30" data-notag></span></a><a class="go" href="https://verimed.app">افتح Verimed</a></header>
+  <h1>حاسبة الهيئة</h1>
+  <p class="sub">اكتب درجتك وتطلع لك نسبتك على طول — مجانية وبدون تسجيل</p>
+  <div class="tabs"><button class="tab on" data-t="s">نسبة درجة الـ SMLE</button><button class="tab" data-t="m">موزونة البورد</button></div>
+
+  <div class="card" id="s">
+    <div class="g2">
+      <label class="f"><span>درجتك من 800</span><input class="in" id="sc" type="number" inputmode="numeric" min="200" max="800" placeholder="مثلاً 640" autofocus></label>
+      <div class="eq">⇄</div>
+      <label class="f"><span>النسبة %</span><input class="in" id="pc" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="73.3"></label>
+    </div>
+    <div class="out" id="so"></div>
+    <p class="note">طريقة الحساب المتداولة: النسبة = (الدرجة − 200) ÷ 6، يعني 560 ≈ 60%. الهيئة ما تنشر نسبة رسمية، فهذا تقدير.</p>
+  </div>
+
+  <div class="card" id="m" hidden>
+    <div class="g3">
+      <label class="f"><span>المعدل التراكمي</span><input class="in" id="gpa" type="number" inputmode="decimal" step="0.01" min="0" placeholder="4.28"></label>
+      <label class="f"><span>من</span><select class="in" id="scale"><option value="5">5</option><option value="4">4</option></select></label>
+    </div>
+    <label class="f" style="margin-bottom:10px"><span>درجة الـ SMLE من 800</span><input class="in" id="ms" type="number" inputmode="numeric" min="200" max="800" placeholder="640"></label>
+    <div style="font-weight:700;font-size:14px;margin:6px 0 4px">ملف الإنجازات — من 15</div>
+    <div class="pf">
+      <label><input type="checkbox" data-pf="5"> بحث منشور في مجلة محكّمة <b>+5</b></label>
+      <label><input type="checkbox" data-pf="3"> شهادة صحية بعد التخرج خلال آخر 5 سنوات (دبلوم، ماجستير، دكتوراه) <b>+3</b></label>
+      <label><input type="checkbox" data-pf="3"> خبرة سريرية في رغبتك الأولى <b>+3</b></label>
+      <label><input type="checkbox" data-pf="2"> مشاركة فعلية (تنظيم أو إلقاء) في حملة توعية صحية خلال آخر 5 سنوات <b>+2</b></label>
+      <label><input type="checkbox" data-pf="2"> موظف بدوام كامل في منشأة صحية <b>+2</b></label>
+    </div>
+    <div class="out" id="mo"><span class="muted">اكتب معدلك ودرجتك</span></div>
+    <p class="note">الأوزان من دليل المفاضلة الرسمي للهيئة 2026: المعدل 30% + اختبار الرخصة 55% + ملف الإنجازات 15 نقطة. تحويل المعدل محسوب بحيث يطابق مثال الهيئة (4.28 من 5 = 87.80%). النتيجة تقديرية، والقبول يعتمد بعد على المقابلة وعدد المقاعد.</p>
+  </div>
+
+  <div class="cta">
+    <b>تذاكر للـ SMLE؟</b>
+    <p>ريكولات الفترة تنصحح أول بأول من الكتب، مع جواب Confirmed وMedgard وGameboy قدامك.</p>
+    <a href="https://verimed.app/#/recalls">📄 ريكولات ديسمبر</a><a class="l" href="https://verimed.app/#/pricing">الباقات</a>
+  </div>
+  <footer>Verimed — قارن، تأكّد، وقرّر · <a href="https://t.me/Verimed_App_bot">الدعم</a></footer>
+</div>
+<script>
+/* Logo.html — شعار فيرميد (علامة الصح تشكّل حرف V)
+   VM_LOGO.mark(size)            ← العلامة فقط
+   VM_LOGO.word(height, dark)    ← الشعار الكامل مع الشعار النصي
+   أي عنصر فيه data-logo="mark" أو data-logo="word" يتعبأ تلقائياً */
+(function () {
+  var P = {
+    check: 'M2.2 53.7 4.0 58.5 6.5 64.2 9.2 68.8 10.2 70.4 11.9 72.4 13.3 73.9 14.5 74.9 15.6 75.5 16.9 76.0 18.1 76.0 19.2 75.9 20.4 75.4 21.5 74.8 22.5 73.9 23.7 72.6 25.4 70.3 27.1 67.9 31.0 61.7 41.2 44.8 49.9 31.0 58.3 18.6 67.2 6.5 67.5 5.5 67.5 4.5 67.2 3.5 66.8 3.1 66.5 2.7 65.5 2.2 65.0 2.0 64.0 2.0 63.5 2.2 62.6 2.7 55.2 11.2 47.0 21.7 40.8 30.1 35.7 37.4 29.1 47.2 19.2 62.6 17.1 65.6 15.8 67.2 16.9 66.8 18.1 66.7 19.2 66.9 19.9 67.2 18.9 66.4 17.7 65.1 15.3 61.9 13.3 58.7 11.8 56.0 9.2 50.4 8.3 49.4 7.8 49.0 6.5 48.6 5.2 48.6 3.9 49.0 2.9 49.9 2.5 50.4 2.1 51.7 2.1 53.0Z',
+    eri: 'M31.3 -12.7H9.4Q9.7 -9.4 11.7 -7.6Q13.7 -5.8 16.6 -5.8Q20.8 -5.8 22.6 -9.4H30.8Q29.5 -5.1 25.8 -2.3Q22.1 0.5 16.8 0.5Q12.5 0.5 9 -1.4Q5.6 -3.4 3.7 -6.9Q1.8 -10.4 1.8 -15Q1.8 -19.6 3.7 -23.1Q5.6 -26.6 9 -28.5Q12.4 -30.4 16.8 -30.4Q21.1 -30.4 24.4 -28.6Q27.8 -26.7 29.7 -23.4Q31.5 -20 31.5 -15.6Q31.5 -14 31.3 -12.7ZM23.7 -17.8Q23.6 -20.7 21.6 -22.4Q19.6 -24.2 16.6 -24.2Q13.8 -24.2 11.8 -22.5Q9.9 -20.8 9.5 -17.8Z M53.8 -30.4V-22.4H51.8Q48.2 -22.4 46.4 -20.7Q44.6 -19.1 44.6 -14.9V0H37V-29.9H44.6V-25.3Q46.1 -27.6 48.4 -29Q50.8 -30.4 53.8 -30.4Z M58 -37.9Q58 -39.8 59.4 -41.1Q60.7 -42.3 62.7 -42.3Q64.7 -42.3 66 -41.1Q67.3 -39.8 67.3 -37.9Q67.3 -36 66 -34.8Q64.7 -33.5 62.7 -33.5Q60.7 -33.5 59.4 -34.8Q58 -36 58 -37.9ZM66.4 -29.9V0H58.9V-29.9Z',
+    med: 'M53.1 -17.6V0H45.6V-16.5Q45.6 -20 43.8 -21.9Q42 -23.8 38.9 -23.8Q35.9 -23.8 34 -21.9Q32.2 -20 32.2 -16.5V0H24.7V-16.5Q24.7 -20 22.9 -21.9Q21.1 -23.8 18 -23.8Q14.9 -23.8 13.1 -21.9Q11.3 -20 11.3 -16.5V0H3.7V-29.9H11.3V-26.3Q12.7 -28.2 15 -29.3Q17.3 -30.4 20.1 -30.4Q23.6 -30.4 26.4 -28.9Q29.1 -27.4 30.6 -24.6Q32.1 -27.2 34.9 -28.8Q37.6 -30.4 40.9 -30.4Q46.4 -30.4 49.8 -27Q53.1 -23.6 53.1 -17.6Z M87.9 -12.7H66Q66.3 -9.4 68.3 -7.6Q70.3 -5.8 73.2 -5.8Q77.4 -5.8 79.2 -9.4H87.4Q86.1 -5.1 82.4 -2.3Q78.7 0.5 73.4 0.5Q69.1 0.5 65.6 -1.4Q62.2 -3.4 60.3 -6.9Q58.4 -10.4 58.4 -15Q58.4 -19.6 60.3 -23.1Q62.1 -26.6 65.6 -28.5Q69 -30.4 73.4 -30.4Q77.7 -30.4 81 -28.6Q84.4 -26.7 86.3 -23.4Q88.1 -20 88.1 -15.6Q88.1 -14 87.9 -12.7ZM80.3 -17.8Q80.2 -20.7 78.2 -22.4Q76.1 -24.2 73.2 -24.2Q70.4 -24.2 68.4 -22.5Q66.5 -20.8 66.1 -17.8Z M105.4 -30.4Q108.3 -30.4 111 -29.1Q113.6 -27.9 115.2 -25.8V-40H122.8V0H115.2V-4.4Q113.8 -2.2 111.2 -0.9Q108.7 0.5 105.3 0.5Q101.6 0.5 98.4 -1.5Q95.3 -3.4 93.5 -6.9Q91.7 -10.5 91.7 -15.1Q91.7 -19.6 93.5 -23.1Q95.3 -26.6 98.4 -28.5Q101.6 -30.4 105.4 -30.4ZM107.3 -23.8Q105.2 -23.8 103.4 -22.7Q101.6 -21.7 100.5 -19.7Q99.4 -17.8 99.4 -15.1Q99.4 -12.4 100.5 -10.3Q101.6 -8.3 103.4 -7.2Q105.2 -6.2 107.3 -6.2Q109.4 -6.2 111.2 -7.2Q113.1 -8.3 114.2 -10.2Q115.2 -12.2 115.2 -15Q115.2 -17.7 114.2 -19.7Q113.1 -21.6 111.2 -22.7Q109.4 -23.8 107.3 -23.8Z',
+    tag: 'M6.3 -8V-6.7H4.1V0H2.5V-6.7H0.4V-8Z M15.9 -8V0H14.3V-3.4H10.9V0H9.3V-8H10.9V-4.7H14.3V-8Z M21 -6.7V-4.7H23.7V-3.4H21V-1.3H24V0H19.4V-8H24V-6.7Z M39.1 -8 36.2 0H34.2L31.3 -8H33L35.2 -1.6L37.4 -8Z M43.5 -6.7V-4.7H46.2V-3.4H43.5V-1.3H46.6V0H41.9V-8H46.6V-6.7Z M54 0 52.2 -3.1H51.5V0H49.9V-8H52.9Q53.8 -8 54.5 -7.7Q55.1 -7.4 55.5 -6.8Q55.8 -6.3 55.8 -5.6Q55.8 -4.8 55.3 -4.1Q54.9 -3.5 54 -3.2L55.9 0ZM51.5 -4.3H52.8Q53.5 -4.3 53.8 -4.7Q54.1 -5 54.1 -5.5Q54.1 -6.1 53.8 -6.4Q53.5 -6.7 52.8 -6.7H51.5Z M60.7 -8V0H59.1V-8Z M69.1 -8V-6.7H65.7V-4.7H68.3V-3.4H65.7V0H64.1V-8Z M73.7 -8V0H72V-8Z M78.7 -6.7V-4.7H81.4V-3.4H78.7V-1.3H81.7V0H77.1V-8H81.7V-6.7Z M92.1 -4Q92.1 -2.8 91.6 -1.9Q91 -1 90.1 -0.5Q89.1 0 87.8 0H85V-8H87.8Q89.1 -8 90.1 -7.5Q91 -7 91.6 -6.1Q92.1 -5.2 92.1 -4ZM90.4 -4Q90.4 -5.3 89.8 -6Q89.1 -6.7 87.8 -6.7H86.7V-1.4H87.8Q89.1 -1.4 89.8 -2.1Q90.4 -2.8 90.4 -4Z M104.6 -1.5H101.4L100.9 0H99.2L102.1 -8H104L106.9 0H105.2ZM104.2 -2.8 103 -6.2 101.9 -2.8Z M116.6 0H115L111.4 -5.5V0H109.8V-8H111.4L115 -2.5V-8H116.6Z M119.9 -2.3H121.6Q121.6 -1.8 121.9 -1.5Q122.3 -1.2 122.8 -1.2Q123.4 -1.2 123.7 -1.5Q124 -1.8 124 -2.2Q124 -2.6 123.8 -2.8Q123.6 -3 123.2 -3.2Q122.9 -3.3 122.3 -3.5Q121.6 -3.7 121.1 -3.9Q120.6 -4.1 120.2 -4.6Q119.9 -5 119.9 -5.8Q119.9 -6.5 120.2 -7Q120.6 -7.6 121.2 -7.9Q121.9 -8.1 122.7 -8.1Q124 -8.1 124.7 -7.5Q125.5 -6.9 125.6 -5.8H123.8Q123.8 -6.3 123.5 -6.5Q123.1 -6.8 122.6 -6.8Q122.1 -6.8 121.8 -6.6Q121.6 -6.3 121.6 -5.9Q121.6 -5.5 121.8 -5.3Q122 -5.1 122.3 -5Q122.6 -4.8 123.2 -4.7Q124 -4.5 124.5 -4.2Q125 -4 125.3 -3.5Q125.7 -3.1 125.7 -2.3Q125.7 -1.7 125.3 -1.1Q125 -0.6 124.4 -0.2Q123.7 0.1 122.8 0.1Q122 0.1 121.3 -0.2Q120.7 -0.5 120.3 -1Q119.9 -1.6 119.9 -2.3Z M139.6 -8 137.4 0H135.5L134 -5.7L132.4 0L130.5 0L128.4 -8H130.1L131.5 -1.8L133.2 -8H134.9L136.5 -1.8L137.9 -8Z M144.1 -6.7V-4.7H146.8V-3.4H144.1V-1.3H147.2V0H142.5V-8H147.2V-6.7Z M154.6 0 152.9 -3.1H152.1V0H150.5V-8H153.5Q154.4 -8 155.1 -7.7Q155.7 -7.4 156.1 -6.8Q156.4 -6.3 156.4 -5.6Q156.4 -4.8 155.9 -4.1Q155.5 -3.5 154.6 -3.2L156.5 0ZM152.1 -4.3H153.4Q154.1 -4.3 154.4 -4.7Q154.7 -5 154.7 -5.5Q154.7 -6.1 154.4 -6.4Q154.1 -6.7 153.4 -6.7H152.1Z'
+  };
+  var C = {
+    light: { g1: '#5FA39B', g2: '#2E7D7B', teal: '#2E7D7B', med: '#2D3A4A' },
+    dark:  { g1: '#4C8F87', g2: '#5FB3A8', teal: '#5FB3A8', med: '#E6EAF1' }
+  };
+  var n = 0;
+  function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+  function grad(id, c, x1, x2) {
+    return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="0" x2="' + x2 + '" y2="0">' +
+      '<stop offset="0" stop-color="' + c.g1 + '"/><stop offset="0.38" stop-color="' + c.g2 + '"/></linearGradient></defs>';
+  }
+  window.VM_LOGO = {
+    mark: function (size, dark) {
+      var c = C[(dark === undefined ? isDark() : dark) ? 'dark' : 'light'], id = 'vmg' + (++n);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 78" width="' + (size || 28) + '" height="' + (size || 28) + '" aria-hidden="true">' +
+        grad(id, c, 2, 67.6) + '<path d="' + P.check + '" fill="url(#' + id + ')"/></svg>';
+    },
+    word: function (h, dark, noTag) {
+      var c = C[(dark === undefined ? isDark() : dark) ? 'dark' : 'light'], id = 'vmg' + (++n);
+      var vb = noTag ? '0 0 235 78' : '0 0 235 103', H = h || 34, W = Math.round(H * (noTag ? 235 / 78 : 235 / 103));
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + W + '" height="' + H + '" role="img" aria-label="Verimed">' +
+        grad(id, c, 2, 67.6) +
+        '<path d="' + P.check + '" fill="url(#' + id + ')"/>' +
+        '<path transform="translate(36.57 71.29)" d="' + P.eri + '" fill="' + c.teal + '"/>' +
+        '<path transform="translate(106.72 71.29)" d="' + P.med + '" fill="' + c.med + '"/>' +
+        (noTag ? '' : '<text x="117.5" y="97" text-anchor="middle" textLength="229" lengthAdjust="spacingAndGlyphs" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="' + c.teal + '">COMPARE · VERIFY · DECIDE</text>') + '</svg>';
+    },
+    paint: function (root) {
+      var els = (root || document).querySelectorAll('[data-logo]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], t = el.getAttribute('data-logo'), h = Number(el.getAttribute('data-h')) || 0;
+        el.innerHTML = t === 'mark' ? VM_LOGO.mark(h || 28) : VM_LOGO.word(h || 34, undefined, el.hasAttribute('data-notag'));
+      }
+      var fav = document.getElementById('vmFavicon');
+      if (fav) fav.href = 'data:image/svg+xml,' + encodeURIComponent(VM_LOGO.mark(64, false));
+    }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var pct=function(s){return Math.max(0,Math.min(100,(s-200)/6))};
+  var T5=[[1,60],[2,65],[2.5,70],[3,75],[3.5,80],[4,85],[4.5,90],[4.75,95],[5,100]],T4=[[1,65],[1.5,70],[2,75],[2.5,80],[3,85],[3.5,90],[3.75,95],[4,100]];
+  var gpaPct=function(g,sc){var T=sc==4?T4:T5;if(g<=T[0][0])return T[0][1];for(var i=1;i<T.length;i++)if(g<=T[i][0])return T[i-1][1]+(g-T[i-1][0])/(T[i][0]-T[i-1][0])*(T[i][1]-T[i-1][1]);return 100};
+  function smle(from){
+    var s=$('sc'),p=$('pc'),o=$('so'),sc=+s.value,pc=+p.value;
+    if(from==='s'&&s.value){if(sc<200||sc>800){o.innerHTML='<span style="color:var(--bad)">الدرجة من 200 إلى 800</span>';return}pc=pct(sc);p.value=pc.toFixed(1)}
+    else if(from==='p'&&p.value){if(pc<0||pc>100)return;sc=Math.round(200+6*pc);s.value=sc}
+    else{o.innerHTML='';return}
+    var pass=sc>=560;
+    o.innerHTML=(from==='s'?'<div class="big'+(pass?'':' bad')+'">'+pc.toFixed(1)+'%</div><div class="muted">درجتك <b style="font-family:var(--en)">'+sc+'</b> من 800</div>'
+      :'<div class="big'+(pass?'':' bad')+'">'+sc+' <small>/ 800</small></div>')+
+      '<div style="margin-top:6px">'+(pass?'✅ فوق درجة النجاح (560) بـ '+(sc-560)+' درجة':'⏳ تحت درجة النجاح بـ '+(560-sc)+' درجة')+'</div>';
+  }
+  function match(){
+    var g=+$('gpa').value,scale=+$('scale').value,s=+$('ms').value,o=$('mo');
+    var pf=[].reduce.call(document.querySelectorAll('[data-pf]'),function(a,c){return a+(c.checked?+c.getAttribute('data-pf'):0)},0);
+    if(!$('gpa').value||!$('ms').value){o.innerHTML='<span class="muted">اكتب معدلك ودرجتك</span>';return}
+    if(g<=0||g>scale){o.innerHTML='<span style="color:var(--bad)">المعدل لازم يكون من 0 إلى '+scale+'</span>';return}
+    if(s<200||s>800){o.innerHTML='<span style="color:var(--bad)">الدرجة من 200 إلى 800</span>';return}
+    var gp=gpaPct(g,scale),ep=pct(s),a=gp*.30,b=ep*.55,t=a+b+pf;
+    o.innerHTML='<div class="big p">'+t.toFixed(2)+' <small>/ 100</small></div><div class="parts">'+
+      '<div><span>المعدل</span><b>'+a.toFixed(2)+' / 30</b><small>'+gp.toFixed(2)+'%</small></div>'+
+      '<div><span>الـ SMLE</span><b>'+b.toFixed(2)+' / 55</b><small>'+ep.toFixed(1)+'%</small></div>'+
+      '<div><span>الإنجازات</span><b>'+pf+' / 15</b></div></div>';
+  }
+  $('sc').addEventListener('input',function(){smle('s')});$('pc').addEventListener('input',function(){smle('p')});
+  ['gpa','ms'].forEach(function(i){$(i).addEventListener('input',match)});$('scale').addEventListener('change',match);
+  document.querySelectorAll('[data-pf]').forEach(function(c){c.addEventListener('change',match)});
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
+    var m=b.getAttribute('data-t')==='m';$('s').hidden=m;$('m').hidden=!m;
+  })});
+  if(/board|match/.test(location.hash))document.querySelector('[data-t=m]').click();
+  try{VM_LOGO.paint()}catch(e){}
+})();
+</script>
+</body>
+</html>
