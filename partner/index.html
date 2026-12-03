@@ -2,98 +2,231 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Verimed — لوحة المسوّق</title>
+<meta name="theme-color" content="#2E7D7B">
+<title>Verimed — لوحة الشريك</title>
+<link rel="icon" id="vmFavicon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/config.js"></script>
 <style>
-  :root { --bg:#f5f7f6; --card:#fff; --ink:#1d2b2a; --muted:#6b7a78; --line:#e3e9e7; --primary:#2e7d78; --soft:#eaf3f1; --gold:#b7791f; --gold-soft:#fdf3e3; --bad:#b3261e; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; font-size:15px; line-height:1.6; }
-  .wrap { max-width:760px; margin:0 auto; padding:18px 14px 40px; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
-  .logo { font-weight:700; font-size:22px; color:var(--primary); letter-spacing:.2px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:12px; }
-  h1 { font-size:20px; margin:0; }
-  .muted { color:var(--muted); font-size:13px; }
-  .btn { border:1px solid var(--line); background:var(--soft); color:var(--primary); border-radius:12px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
-  .btn:disabled { opacity:.6; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:10px; }
-  .tile { background:var(--soft); border-radius:14px; padding:10px 12px; }
-  .tile small { display:block; color:var(--muted); font-size:12px; }
-  .tile b { font-size:20px; }
-  .tile.hi b { color:var(--primary); }
-  .seg { display:flex; flex-wrap:wrap; gap:4px; background:#eef2f1; border-radius:14px; padding:4px; }
-  .seg button { flex:1 1 auto; white-space:nowrap; border:0; background:transparent; font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; cursor:pointer; color:var(--muted); }
-  .seg button.on { background:#fff; color:var(--ink); font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .chart { direction:ltr; display:flex; align-items:flex-end; gap:2px; height:90px; margin-top:14px; border-bottom:1px solid var(--line); }
-  .chart i { flex:1; background:var(--primary); border-radius:3px 3px 0 0; min-width:2px; opacity:.85; }
-  .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); direction:ltr; }
-  .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  :root {
+    --primary:#2E7D7B; --primary-2:#246664; --primary-soft:#E9F3F2; --gold:#B8925A; --gold-soft:#FBF6EE;
+    --bg:#F4F6F6; --surface:#fff; --surface-2:#EEF2F2; --text:#132026; --muted:#5C6A79; --line:#DCE4E7;
+    --ok:#137A4B; --ok-soft:#E7F5EE; --bad:#C93B3B; --bad-soft:#FDF2F2;
+    --font:'Readex Pro','Inter',system-ui,sans-serif; --en:'Inter','Readex Pro',system-ui,sans-serif;
+    --r:20px; --shadow:0 1px 2px rgba(19,32,38,.04),0 6px 24px rgba(19,32,38,.06);
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .cur { font-size:.55em; font-weight:500; opacity:.8; font-family:var(--font); }
+  .num, .ltr { font-family:var(--en); font-feature-settings:"tnum"; }
   .ltr { direction:ltr; unicode-bidi:isolate; }
-  .badge { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; background:var(--gold-soft); color:var(--gold); }
-  .plus { color:var(--primary); font-weight:600; }
-  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
-  .center { text-align:center; padding:40px 16px; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px 16px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:6px 2px 18px; }
+  .btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); color:var(--primary); border-radius:999px; padding:8px 16px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:.15s; }
+  .btn:hover { background:var(--primary-soft); }
+  .btn:disabled { opacity:.6; cursor:default; }
+  .btn svg { width:16px; height:16px; }
+  .spin svg { animation:sp 1s linear infinite; } @keyframes sp { to { transform:rotate(360deg); } }
+
+  /* بطاقة الترحيب + الرصيد */
+  .hero { background:linear-gradient(135deg,#2E7D7B 0%,#24605E 100%); color:#fff; border-radius:24px; padding:22px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; inset:auto -60px -80px auto; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.07); }
+  .hero .hi { font-size:14px; opacity:.85; }
+  .hero h1 { margin:2px 0 12px; font-size:24px; font-weight:700; }
+  .code { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:6px 12px; font-size:13px; }
+  .code b { font-family:var(--en); letter-spacing:.5px; font-size:15px; }
+  .bal { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; position:relative; z-index:1; }
+  .bal div { background:rgba(255,255,255,.1); border-radius:16px; padding:12px; }
+  .bal small { display:block; font-size:12px; opacity:.8; }
+  .bal b { display:block; white-space:nowrap; font-size:22px; font-weight:700; font-family:var(--en); }
+  .bal .main { background:#fff; color:var(--primary); }
+  .bal .main small { color:var(--muted); opacity:1; }
+  .upd { font-size:12px; opacity:.75; margin-top:12px; position:relative; z-index:1; }
+
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-top:14px; box-shadow:var(--shadow); }
+  .card h2 { font-size:16px; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:4px; background:var(--surface-2); padding:4px; border-radius:14px; margin-bottom:14px; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { flex:1 1 auto; border:0; background:transparent; font:inherit; font-size:13.5px; padding:8px 12px; border-radius:10px; color:var(--muted); cursor:pointer; white-space:nowrap; }
+  .tabs button.on { background:var(--surface); color:var(--text); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .kpi { border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .kpi small { display:block; color:var(--muted); font-size:12px; }
+  .kpi b { display:block; white-space:nowrap; font-size:22px; font-weight:700; font-family:var(--en); }
+  .kpi.acc { background:var(--primary-soft); border-color:transparent; }
+  .kpi.acc b { color:var(--primary); }
+  .kpi .rate { font-size:11.5px; color:var(--muted); }
+  @media (max-width:620px) { .kpis { grid-template-columns:repeat(2,1fr); } .bal { grid-template-columns:1fr 1fr; } .bal .main { grid-column:1 / -1; } }
+
+  .chart { margin-top:18px; }
+  .bars { direction:ltr; display:flex; align-items:flex-end; gap:3px; height:110px; padding-bottom:2px; border-bottom:1px solid var(--line); }
+  .bars i { flex:1; min-width:3px; border-radius:4px 4px 0 0; background:var(--surface-2); position:relative; }
+  .bars i.v { background:linear-gradient(180deg,#5FA39B,#2E7D7B); }
+  .axis { direction:ltr; display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:6px; font-family:var(--en); }
+
+  .list { margin-top:6px; }
+  .item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--surface-2); }
+  .item:last-child { border-bottom:0; }
+  .ico { flex:0 0 38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:17px; background:var(--ok-soft); }
+  .ico.w { background:var(--gold-soft); }
+  .item .mid { flex:1; min-width:0; }
+  .item .t { font-weight:600; font-size:14px; }
+  .item .s { color:var(--muted); font-size:12.5px; }
+  .item .end { text-align:left; white-space:nowrap; }
+  .item .end b { display:block; font-family:var(--en); font-size:15px; }
+  .item .end .c { color:var(--primary); font-size:12.5px; font-family:var(--en); font-weight:600; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:600; border-radius:999px; padding:2px 10px; background:var(--gold-soft); color:#8a6a3a; }
+  .pill.bad { background:var(--bad-soft); color:var(--bad); }
+  .empty { text-align:center; color:var(--muted); padding:22px 0 8px; font-size:13.5px; }
+  details > summary { cursor:pointer; list-style:none; color:var(--primary); font-size:13.5px; font-weight:600; margin-top:12px; }
+  details > summary::-webkit-details-marker { display:none; }
+  .center { text-align:center; padding:48px 18px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:26px; }
+  .sk { background:linear-gradient(90deg,var(--surface-2),#f7f9f9,var(--surface-2)); background-size:200% 100%; animation:sh 1.2s infinite; border-radius:14px; }
+  @keyframes sh { to { background-position:-200% 0; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="logo">Verimed</div><button class="btn" id="refresh">🔄 تحديث</button></div>
-  <div id="app"><div class="card center muted">جاري التحميل…</div></div>
+  <header>
+    <span data-logo="word" data-h="40"></span>
+    <button class="btn" id="refresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>تحديث</span></button>
+  </header>
+  <main id="app">
+    <div class="sk" style="height:220px"></div>
+    <div class="sk" style="height:260px;margin-top:14px"></div>
+  </main>
+  <footer>لوحة خاصة بشريك Verimed — لا تشارك الرابط</footer>
 </div>
 <script>
+/* Logo.html — شعار فيرميد (علامة الصح تشكّل حرف V)
+   VM_LOGO.mark(size)            ← العلامة فقط
+   VM_LOGO.word(height, dark)    ← الشعار الكامل مع الشعار النصي
+   أي عنصر فيه data-logo="mark" أو data-logo="word" يتعبأ تلقائياً */
 (function () {
+  var P = {
+    check: 'M2.2 53.7 4.0 58.5 6.5 64.2 9.2 68.8 10.2 70.4 11.9 72.4 13.3 73.9 14.5 74.9 15.6 75.5 16.9 76.0 18.1 76.0 19.2 75.9 20.4 75.4 21.5 74.8 22.5 73.9 23.7 72.6 25.4 70.3 27.1 67.9 31.0 61.7 41.2 44.8 49.9 31.0 58.3 18.6 67.2 6.5 67.5 5.5 67.5 4.5 67.2 3.5 66.8 3.1 66.5 2.7 65.5 2.2 65.0 2.0 64.0 2.0 63.5 2.2 62.6 2.7 55.2 11.2 47.0 21.7 40.8 30.1 35.7 37.4 29.1 47.2 19.2 62.6 17.1 65.6 15.8 67.2 16.9 66.8 18.1 66.7 19.2 66.9 19.9 67.2 18.9 66.4 17.7 65.1 15.3 61.9 13.3 58.7 11.8 56.0 9.2 50.4 8.3 49.4 7.8 49.0 6.5 48.6 5.2 48.6 3.9 49.0 2.9 49.9 2.5 50.4 2.1 51.7 2.1 53.0Z',
+    eri: 'M31.3 -12.7H9.4Q9.7 -9.4 11.7 -7.6Q13.7 -5.8 16.6 -5.8Q20.8 -5.8 22.6 -9.4H30.8Q29.5 -5.1 25.8 -2.3Q22.1 0.5 16.8 0.5Q12.5 0.5 9 -1.4Q5.6 -3.4 3.7 -6.9Q1.8 -10.4 1.8 -15Q1.8 -19.6 3.7 -23.1Q5.6 -26.6 9 -28.5Q12.4 -30.4 16.8 -30.4Q21.1 -30.4 24.4 -28.6Q27.8 -26.7 29.7 -23.4Q31.5 -20 31.5 -15.6Q31.5 -14 31.3 -12.7ZM23.7 -17.8Q23.6 -20.7 21.6 -22.4Q19.6 -24.2 16.6 -24.2Q13.8 -24.2 11.8 -22.5Q9.9 -20.8 9.5 -17.8Z M53.8 -30.4V-22.4H51.8Q48.2 -22.4 46.4 -20.7Q44.6 -19.1 44.6 -14.9V0H37V-29.9H44.6V-25.3Q46.1 -27.6 48.4 -29Q50.8 -30.4 53.8 -30.4Z M58 -37.9Q58 -39.8 59.4 -41.1Q60.7 -42.3 62.7 -42.3Q64.7 -42.3 66 -41.1Q67.3 -39.8 67.3 -37.9Q67.3 -36 66 -34.8Q64.7 -33.5 62.7 -33.5Q60.7 -33.5 59.4 -34.8Q58 -36 58 -37.9ZM66.4 -29.9V0H58.9V-29.9Z',
+    med: 'M53.1 -17.6V0H45.6V-16.5Q45.6 -20 43.8 -21.9Q42 -23.8 38.9 -23.8Q35.9 -23.8 34 -21.9Q32.2 -20 32.2 -16.5V0H24.7V-16.5Q24.7 -20 22.9 -21.9Q21.1 -23.8 18 -23.8Q14.9 -23.8 13.1 -21.9Q11.3 -20 11.3 -16.5V0H3.7V-29.9H11.3V-26.3Q12.7 -28.2 15 -29.3Q17.3 -30.4 20.1 -30.4Q23.6 -30.4 26.4 -28.9Q29.1 -27.4 30.6 -24.6Q32.1 -27.2 34.9 -28.8Q37.6 -30.4 40.9 -30.4Q46.4 -30.4 49.8 -27Q53.1 -23.6 53.1 -17.6Z M87.9 -12.7H66Q66.3 -9.4 68.3 -7.6Q70.3 -5.8 73.2 -5.8Q77.4 -5.8 79.2 -9.4H87.4Q86.1 -5.1 82.4 -2.3Q78.7 0.5 73.4 0.5Q69.1 0.5 65.6 -1.4Q62.2 -3.4 60.3 -6.9Q58.4 -10.4 58.4 -15Q58.4 -19.6 60.3 -23.1Q62.1 -26.6 65.6 -28.5Q69 -30.4 73.4 -30.4Q77.7 -30.4 81 -28.6Q84.4 -26.7 86.3 -23.4Q88.1 -20 88.1 -15.6Q88.1 -14 87.9 -12.7ZM80.3 -17.8Q80.2 -20.7 78.2 -22.4Q76.1 -24.2 73.2 -24.2Q70.4 -24.2 68.4 -22.5Q66.5 -20.8 66.1 -17.8Z M105.4 -30.4Q108.3 -30.4 111 -29.1Q113.6 -27.9 115.2 -25.8V-40H122.8V0H115.2V-4.4Q113.8 -2.2 111.2 -0.9Q108.7 0.5 105.3 0.5Q101.6 0.5 98.4 -1.5Q95.3 -3.4 93.5 -6.9Q91.7 -10.5 91.7 -15.1Q91.7 -19.6 93.5 -23.1Q95.3 -26.6 98.4 -28.5Q101.6 -30.4 105.4 -30.4ZM107.3 -23.8Q105.2 -23.8 103.4 -22.7Q101.6 -21.7 100.5 -19.7Q99.4 -17.8 99.4 -15.1Q99.4 -12.4 100.5 -10.3Q101.6 -8.3 103.4 -7.2Q105.2 -6.2 107.3 -6.2Q109.4 -6.2 111.2 -7.2Q113.1 -8.3 114.2 -10.2Q115.2 -12.2 115.2 -15Q115.2 -17.7 114.2 -19.7Q113.1 -21.6 111.2 -22.7Q109.4 -23.8 107.3 -23.8Z',
+    tag: 'M6.3 -8V-6.7H4.1V0H2.5V-6.7H0.4V-8Z M15.9 -8V0H14.3V-3.4H10.9V0H9.3V-8H10.9V-4.7H14.3V-8Z M21 -6.7V-4.7H23.7V-3.4H21V-1.3H24V0H19.4V-8H24V-6.7Z M39.1 -8 36.2 0H34.2L31.3 -8H33L35.2 -1.6L37.4 -8Z M43.5 -6.7V-4.7H46.2V-3.4H43.5V-1.3H46.6V0H41.9V-8H46.6V-6.7Z M54 0 52.2 -3.1H51.5V0H49.9V-8H52.9Q53.8 -8 54.5 -7.7Q55.1 -7.4 55.5 -6.8Q55.8 -6.3 55.8 -5.6Q55.8 -4.8 55.3 -4.1Q54.9 -3.5 54 -3.2L55.9 0ZM51.5 -4.3H52.8Q53.5 -4.3 53.8 -4.7Q54.1 -5 54.1 -5.5Q54.1 -6.1 53.8 -6.4Q53.5 -6.7 52.8 -6.7H51.5Z M60.7 -8V0H59.1V-8Z M69.1 -8V-6.7H65.7V-4.7H68.3V-3.4H65.7V0H64.1V-8Z M73.7 -8V0H72V-8Z M78.7 -6.7V-4.7H81.4V-3.4H78.7V-1.3H81.7V0H77.1V-8H81.7V-6.7Z M92.1 -4Q92.1 -2.8 91.6 -1.9Q91 -1 90.1 -0.5Q89.1 0 87.8 0H85V-8H87.8Q89.1 -8 90.1 -7.5Q91 -7 91.6 -6.1Q92.1 -5.2 92.1 -4ZM90.4 -4Q90.4 -5.3 89.8 -6Q89.1 -6.7 87.8 -6.7H86.7V-1.4H87.8Q89.1 -1.4 89.8 -2.1Q90.4 -2.8 90.4 -4Z M104.6 -1.5H101.4L100.9 0H99.2L102.1 -8H104L106.9 0H105.2ZM104.2 -2.8 103 -6.2 101.9 -2.8Z M116.6 0H115L111.4 -5.5V0H109.8V-8H111.4L115 -2.5V-8H116.6Z M119.9 -2.3H121.6Q121.6 -1.8 121.9 -1.5Q122.3 -1.2 122.8 -1.2Q123.4 -1.2 123.7 -1.5Q124 -1.8 124 -2.2Q124 -2.6 123.8 -2.8Q123.6 -3 123.2 -3.2Q122.9 -3.3 122.3 -3.5Q121.6 -3.7 121.1 -3.9Q120.6 -4.1 120.2 -4.6Q119.9 -5 119.9 -5.8Q119.9 -6.5 120.2 -7Q120.6 -7.6 121.2 -7.9Q121.9 -8.1 122.7 -8.1Q124 -8.1 124.7 -7.5Q125.5 -6.9 125.6 -5.8H123.8Q123.8 -6.3 123.5 -6.5Q123.1 -6.8 122.6 -6.8Q122.1 -6.8 121.8 -6.6Q121.6 -6.3 121.6 -5.9Q121.6 -5.5 121.8 -5.3Q122 -5.1 122.3 -5Q122.6 -4.8 123.2 -4.7Q124 -4.5 124.5 -4.2Q125 -4 125.3 -3.5Q125.7 -3.1 125.7 -2.3Q125.7 -1.7 125.3 -1.1Q125 -0.6 124.4 -0.2Q123.7 0.1 122.8 0.1Q122 0.1 121.3 -0.2Q120.7 -0.5 120.3 -1Q119.9 -1.6 119.9 -2.3Z M139.6 -8 137.4 0H135.5L134 -5.7L132.4 0L130.5 0L128.4 -8H130.1L131.5 -1.8L133.2 -8H134.9L136.5 -1.8L137.9 -8Z M144.1 -6.7V-4.7H146.8V-3.4H144.1V-1.3H147.2V0H142.5V-8H147.2V-6.7Z M154.6 0 152.9 -3.1H152.1V0H150.5V-8H153.5Q154.4 -8 155.1 -7.7Q155.7 -7.4 156.1 -6.8Q156.4 -6.3 156.4 -5.6Q156.4 -4.8 155.9 -4.1Q155.5 -3.5 154.6 -3.2L156.5 0ZM152.1 -4.3H153.4Q154.1 -4.3 154.4 -4.7Q154.7 -5 154.7 -5.5Q154.7 -6.1 154.4 -6.4Q154.1 -6.7 153.4 -6.7H152.1Z'
+  };
+  var C = {
+    light: { g1: '#5FA39B', g2: '#2E7D7B', teal: '#2E7D7B', med: '#2D3A4A' },
+    dark:  { g1: '#4C8F87', g2: '#5FB3A8', teal: '#5FB3A8', med: '#E6EAF1' }
+  };
+  var n = 0;
+  function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+  function grad(id, c, x1, x2) {
+    return '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + x1 + '" y1="0" x2="' + x2 + '" y2="0">' +
+      '<stop offset="0" stop-color="' + c.g1 + '"/><stop offset="0.38" stop-color="' + c.g2 + '"/></linearGradient></defs>';
+  }
+  window.VM_LOGO = {
+    mark: function (size, dark) {
+      var c = C[(dark === undefined ? isDark() : dark) ? 'dark' : 'light'], id = 'vmg' + (++n);
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 78" width="' + (size || 28) + '" height="' + (size || 28) + '" aria-hidden="true">' +
+        grad(id, c, 2, 67.6) + '<path d="' + P.check + '" fill="url(#' + id + ')"/></svg>';
+    },
+    word: function (h, dark, noTag) {
+      var c = C[(dark === undefined ? isDark() : dark) ? 'dark' : 'light'], id = 'vmg' + (++n);
+      var vb = noTag ? '0 0 235 78' : '0 0 235 103', H = h || 34, W = Math.round(H * (noTag ? 235 / 78 : 235 / 103));
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" width="' + W + '" height="' + H + '" role="img" aria-label="Verimed">' +
+        grad(id, c, 2, 67.6) +
+        '<path d="' + P.check + '" fill="url(#' + id + ')"/>' +
+        '<path transform="translate(36.57 71.29)" d="' + P.eri + '" fill="' + c.teal + '"/>' +
+        '<path transform="translate(106.72 71.29)" d="' + P.med + '" fill="' + c.med + '"/>' +
+        (noTag ? '' : '<text x="117.5" y="97" text-anchor="middle" textLength="229" lengthAdjust="spacingAndGlyphs" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="' + c.teal + '">COMPARE · VERIFY · DECIDE</text>') + '</svg>';
+    },
+    paint: function (root) {
+      var els = (root || document).querySelectorAll('[data-logo]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], t = el.getAttribute('data-logo'), h = Number(el.getAttribute('data-h')) || 0;
+        el.innerHTML = t === 'mark' ? VM_LOGO.mark(h || 28) : VM_LOGO.word(h || 34, undefined, el.hasAttribute('data-notag'));
+      }
+      var fav = document.getElementById('vmFavicon');
+      if (fav) fav.href = 'data:image/svg+xml,' + encodeURIComponent(VM_LOGO.mark(64, false));
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  VM_LOGO.paint();
   var API = window.VERIMED_API || 'https://script.google.com/macros/s/AKfycbz3mHc5Am82iLeSYIT_OAeVEaE8LRYUR6HD6G0mP0FL_Mx8uBPFyvST95Mb4pr09cTkpw/exec';
   var tok = (new URLSearchParams(location.search).get('t') || (location.hash.match(/t=([A-Za-z0-9]+)/) || [])[1] || '').trim();
   var D = null, at = null, range = 'month';
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var money = function (n) { return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US') + ' ر.س'; };
+  var fmt = function (n) { n = Math.round((Number(n) || 0) * 100) / 100; return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+  var money = function (n) { return '<span class="num">' + fmt(n) + '</span> <span class="cur">ر.س</span>'; };
   var ymd = function (d) { d = new Date(d); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-  var msg = function (t) { $('#app').innerHTML = '<div class="card center">' + esc(t) + '</div>'; };
+  var dShort = function (d) { d = new Date(d); return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }); };
+  var msg = function (t) { $('#app').innerHTML = '<div class="card center"><div style="font-size:34px">🔒</div><div style="font-weight:600;margin-top:6px">' + esc(t) + '</div></div>'; };
 
   function load() {
     if (tok.length < 20) return msg('الرابط ناقص — تأكد إنك نسخته كامل');
-    var b = $('#refresh'); b.disabled = true; b.textContent = '…';
+    var b = $('#refresh'); b.disabled = true; b.classList.add('spin');
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'partnerStats', payload: { t: tok } }) })
       .then(function (r) { return r.json(); })
       .then(function (r) { if (!r.ok) return msg(r.error || 'تعذر التحميل'); D = r.data; at = new Date(); render(); })
-      .catch(function () { msg('تعذر الاتصال — جرّب تحديث بعد لحظات'); })
-      .then(function () { b.disabled = false; b.textContent = '🔄 تحديث'; });
+      .catch(function () { if (!D) msg('تعذر الاتصال — جرّب «تحديث» بعد لحظات'); })
+      .then(function () { b.disabled = false; b.classList.remove('spin'); });
   }
 
   function render() {
-    var d = D; d.paid = d.paid || []; d.tried = d.tried || []; d.payouts = (d.payouts || []).filter(function (x) { return x.amount > 0; }); d.codes = d.codes || [];
+    var d = D; d.paid = d.paid || []; d.tried = d.tried || []; d.codes = d.codes || [];
+    var pays = (d.payouts || []).filter(function (x) { return x.amount > 0; }), T = d.totals || {};
     var now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var R = { today: [day0, null, 'اليوم'], week: [new Date(day0 - 6 * 864e5), null, 'آخر 7 أيام'], month: [new Date(now.getFullYear(), now.getMonth(), 1), null, 'هذا الشهر'],
       last: [new Date(now.getFullYear(), now.getMonth() - 1, 1), new Date(now.getFullYear(), now.getMonth(), 1), 'الشهر اللي قبل'], all: [null, null, 'الكل'] };
     var rg = R[range], inR = function (iso) { var x = new Date(iso); return (!rg[0] || x >= rg[0]) && (!rg[1] || x < rg[1]); };
     var paid = d.paid.filter(function (x) { return inR(x.at); }), tried = d.tried.filter(function (x) { return inR(x.at); }), un = tried.filter(function (x) { return !x.paid; });
-    var rev = paid.reduce(function (s, x) { return s + x.amount; }, 0), com = paid.reduce(function (s, x) { return s + x.commission; }, 0), T = d.totals || {};
-    // رسم بالأيام
+    var rev = paid.reduce(function (s, x) { return s + x.amount; }, 0), com = paid.reduce(function (s, x) { return s + x.commission; }, 0);
+    var conv = tried.length ? Math.round(paid.length / tried.length * 100) : 0;
+
     var to = rg[1] || new Date(day0.getTime() + 864e5), from = rg[0] || new Date(day0.getTime() - 29 * 864e5);
+    if (range === 'today') from = new Date(day0.getTime() - 6 * 864e5);
     if ((to - from) / 864e5 > 62) from = new Date(to.getTime() - 62 * 864e5);
-    var days = {}; for (var t = new Date(from); t < to; t = new Date(t.getTime() + 864e5)) days[ymd(t)] = 0;
-    paid.forEach(function (x) { var k = ymd(x.at); if (k in days) days[k]++; });
+    var days = {}; for (var t2 = new Date(from); t2 < to; t2 = new Date(t2.getTime() + 864e5)) days[ymd(t2)] = 0;
+    d.paid.forEach(function (x) { var k = ymd(x.at); if (k in days) days[k]++; });
     var ks = Object.keys(days), mx = Math.max.apply(null, ks.map(function (k) { return days[k]; }).concat([1]));
-    var chart = ks.length > 1 ? '<div class="chart">' + ks.map(function (k) { return '<i title="' + k + ': ' + days[k] + '" style="height:' + Math.max(3, Math.round(days[k] / mx * 100)) + '%"></i>'; }).join('') + '</div><div class="axis"><span>' + ks[0] + '</span><span>' + ks[ks.length - 1] + '</span></div>' : '';
+    var chart = '<div class="chart"><div class="muted" style="margin-bottom:8px">الاشتراكات بالأيام</div><div class="bars">' + ks.map(function (k) {
+      return '<i class="' + (days[k] ? 'v' : '') + '" title="' + k + ' — ' + days[k] + ' اشتراك" style="height:' + (days[k] ? Math.max(8, Math.round(days[k] / mx * 100)) : 4) + '%"></i>'; }).join('') +
+      '</div><div class="axis"><span>' + ks[0] + '</span><span>' + ks[ks.length - 1] + '</span></div></div>';
+
+    var hour = now.getHours(), hi = hour < 12 ? 'صباح الخير' : 'مساء الخير';
     $('#app').innerHTML =
-      '<div class="card"><h1>🤝 لوحة ' + esc(d.name) + '</h1><div class="muted">كودك: <b class="ltr">' + d.codes.map(esc).join(' · ') + '</b> · عمولتك <b>' + esc(d.pct) + '%</b> من المبلغ المدفوع بعد الخصم · آخر تحديث ' + at.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }) + '</div></div>' +
-      '<div class="card"><b>💰 حسابك كامل</b><div class="tiles"><div class="tile"><small>عمولتك الكلية</small><b>' + money(T.commission) + '</b></div><div class="tile"><small>وصلك</small><b>' + money(T.paid_out) + '</b></div><div class="tile hi"><small>الباقي لك</small><b>' + money(T.balance) + '</b></div></div>' +
-        (d.payouts.length ? '<details style="margin-top:8px"><summary>الدفعات اللي وصلتك (' + d.payouts.length + ')</summary>' + d.payouts.map(function (x) { return '<div class="row"><span class="ltr">' + ymd(x.at) + '</span><b>' + money(x.amount) + '</b>' + (x.note ? '<span class="muted">' + esc(x.note) + '</span>' : '') + '</div>'; }).join('') + '</details>' : '') + '</div>' +
-      '<div class="card"><div class="seg">' + Object.keys(R).map(function (k) { return '<button data-r="' + k + '"' + (k === range ? ' class="on"' : '') + '>' + R[k][2] + '</button>'; }).join('') + '</div>' +
-        '<div class="tiles"><div class="tile"><small>جرّبوا الكود</small><b>' + tried.length + '</b></div><div class="tile"><small>اشتركوا</small><b>' + paid.length + '</b></div><div class="tile"><small>المبالغ</small><b>' + money(rev) + '</b></div><div class="tile hi"><small>عمولتك</small><b>' + money(com) + '</b></div></div>' +
-        chart +
-        (paid.length ? '<div style="margin-top:10px">' + paid.map(function (x) { return '<div class="row"><span class="ltr">' + ymd(x.at) + '</span><span>' + esc(x.pkg) + '</span><span class="ltr muted">' + esc(x.email) + '</span><b>' + money(x.amount) + '</b><span class="plus">+' + money(x.commission) + '</span></div>'; }).join('') + '</div>' : '<div class="muted" style="margin-top:10px">ما فيه اشتراكات بهالفترة</div>') + '</div>' +
-      (un.length ? '<div class="card"><b>⏳ حاولوا وما كمّلوا (' + un.length + ')</b><div class="muted">«طلع قبل يدفع» يعني فتح صفحة الدفع وطلع بدون ما يدخل البطاقة — ما انخصم منه شي.</div>' +
-        un.map(function (x) { return '<div class="row"><span><span class="ltr">' + ymd(x.at) + ' ' + new Date(x.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span> · ' + esc(x.pkg || '') + ' · <span class="ltr muted">' + esc(x.email || '') + '</span><div class="muted">' + esc(x.why || '') + (x.amount ? ' · ' + money(x.amount) : '') + '</div></span><span class="badge">' + esc(x.st || '') + '</span></div>'; }).join('') + '</div>' : '');
+      '<section class="hero"><div class="hi">' + hi + ' 👋</div><h1>' + esc(d.name) + '</h1>' +
+        '<span class="code">كودك <b>' + d.codes.map(esc).join(' · ') + '</b> · عمولتك ' + esc(d.pct) + '%</span>' +
+        '<div class="bal"><div class="main"><small>الباقي لك</small><b>' + money(T.balance) + '</b></div><div><small>عمولتك الكلية</small><b>' + money(T.commission) + '</b></div><div><small>وصلك</small><b>' + money(T.paid_out) + '</b></div></div>' +
+        '<div class="upd">العمولة تنحسب من المبلغ المدفوع فعلاً بعد الخصم · آخر تحديث ' + at.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }) + '</div></section>' +
+
+      '<section class="card"><div class="tabs">' + Object.keys(R).map(function (k) { return '<button type="button" data-r="' + k + '"' + (k === range ? ' class="on"' : '') + '>' + R[k][2] + '</button>'; }).join('') + '</div>' +
+        '<div class="kpis"><div class="kpi"><small>جرّبوا الكود</small><b>' + tried.length + '</b></div>' +
+          '<div class="kpi"><small>اشتركوا</small><b>' + paid.length + '</b><div class="rate">' + (tried.length ? 'نسبة الإتمام ' + conv + '%' : '&nbsp;') + '</div></div>' +
+          '<div class="kpi"><small>المبالغ</small><b>' + money(rev) + '</b></div><div class="kpi acc"><small>عمولتك</small><b>' + money(com) + '</b></div></div>' +
+        chart + '</section>' +
+
+      '<section class="card"><h2>✅ الاشتراكات <span class="muted">(' + paid.length + ')</span></h2>' +
+        (paid.length ? '<div class="list">' + paid.map(function (x) {
+          return '<div class="item"><div class="ico">✓</div><div class="mid"><div class="t">' + esc(x.pkg) + '</div><div class="s"><span class="ltr">' + esc(x.email) + '</span> · ' + dShort(x.at) + '</div></div>' +
+            '<div class="end"><b>' + money(x.amount) + '</b><span class="c">+' + fmt(x.commission) + ' لك</span></div></div>'; }).join('') + '</div>'
+          : '<div class="empty">ما فيه اشتراكات في «' + rg[2] + '» للحين</div>') + '</section>' +
+
+      (un.length ? '<section class="card"><h2>⏳ حاولوا وما كمّلوا <span class="muted">(' + un.length + ')</span></h2><div class="muted">«طلع قبل يدفع» = فتح صفحة الدفع وطلع بدون ما يدخل البطاقة، وما انخصم منه شي.</div><div class="list">' +
+        un.map(function (x) { var bad = /فشلت|انلغت/.test(x.st || '');
+          return '<div class="item"><div class="ico w">⏳</div><div class="mid"><div class="t">' + esc(x.pkg || '') + ' <span class="pill' + (bad ? ' bad' : '') + '">' + esc(x.st || '') + '</span></div><div class="s">' + esc(x.why || '') + '</div><div class="s"><span class="ltr">' + esc(x.email || '') + '</span> · ' + dShort(x.at) + '</div></div>' +
+            (x.amount ? '<div class="end"><b style="color:var(--muted)">' + money(x.amount) + '</b></div>' : '') + '</div>'; }).join('') + '</div></section>' : '') +
+
+      (pays.length ? '<section class="card"><h2>💸 الدفعات اللي وصلتك <span class="muted">(' + pays.length + ')</span></h2><div class="list">' + pays.map(function (x) {
+        return '<div class="item"><div class="ico">💸</div><div class="mid"><div class="t">' + (x.note ? esc(x.note) : 'تحويل') + '</div><div class="s">' + dShort(x.at) + '</div></div><div class="end"><b>' + money(x.amount) + '</b></div></div>'; }).join('') + '</div></section>' : '');
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-r]'); if (b && D) { range = b.getAttribute('data-r'); render(); }
-  });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b && D) { range = b.getAttribute('data-r'); render(); } });
   $('#refresh').addEventListener('click', load);
   load();
 })();
