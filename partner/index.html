@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verimed — لوحة المسوّق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  :root { --bg:#f5f7f6; --card:#fff; --ink:#1d2b2a; --muted:#6b7a78; --line:#e3e9e7; --primary:#2e7d78; --soft:#eaf3f1; --gold:#b7791f; --gold-soft:#fdf3e3; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .logo { font-weight:700; font-size:22px; color:var(--primary); letter-spacing:.2px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:12px; }
+  h1 { font-size:20px; margin:0; }
+  .muted { color:var(--muted); font-size:13px; }
+  .btn { border:1px solid var(--line); background:var(--soft); color:var(--primary); border-radius:12px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .btn:disabled { opacity:.6; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:10px; }
+  .tile { background:var(--soft); border-radius:14px; padding:10px 12px; }
+  .tile small { display:block; color:var(--muted); font-size:12px; }
+  .tile b { font-size:20px; }
+  .tile.hi b { color:var(--primary); }
+  .seg { display:flex; flex-wrap:wrap; gap:4px; background:#eef2f1; border-radius:14px; padding:4px; }
+  .seg button { flex:1 1 auto; white-space:nowrap; border:0; background:transparent; font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; cursor:pointer; color:var(--muted); }
+  .seg button.on { background:#fff; color:var(--ink); font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .chart { direction:ltr; display:flex; align-items:flex-end; gap:2px; height:90px; margin-top:14px; border-bottom:1px solid var(--line); }
+  .chart i { flex:1; background:var(--primary); border-radius:3px 3px 0 0; min-width:2px; opacity:.85; }
+  .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); direction:ltr; }
+  .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; }
+  .badge { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; background:var(--gold-soft); color:var(--gold); }
+  .plus { color:var(--primary); font-weight:600; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  .center { text-align:center; padding:40px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">Verimed</div><button class="btn" id="refresh">🔄 تحديث</button></div>
+  <div id="app"><div class="card center muted">جاري التحميل…</div></div>
+</div>
+<script>
+(function () {
+  var API = window.VERIMED_API || 'https://script.google.com/macros/s/AKfycbz3mHc5Am82iLeSYIT_OAeVEaE8LRYUR6HD6G0mP0FL_Mx8uBPFyvST95Mb4pr09cTkpw/exec';
+  var tok = (new URLSearchParams(location.search).get('t') || (location.hash.match(/t=([A-Za-z0-9]+)/) || [])[1] || '').trim();
+  var D = null, at = null, range = 'month';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US') + ' ر.س'; };
+  var ymd = function (d) { d = new Date(d); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var msg = function (t) { $('#app').innerHTML = '<div class="card center">' + esc(t) + '</div>'; };
+
+  function load() {
+    if (tok.length < 20) return msg('الرابط ناقص — تأكد إنك نسخته كامل');
+    var b = $('#refresh'); b.disabled = true; b.textContent = '…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'partnerStats', payload: { t: tok } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) return msg(r.error || 'تعذر التحميل'); D = r.data; at = new Date(); render(); })
+      .catch(function () { msg('تعذر الاتصال — جرّب تحديث بعد لحظات'); })
+      .then(function () { b.disabled = false; b.textContent = '🔄 تحديث'; });
+  }
+
+  function render() {
+    var d = D; d.paid = d.paid || []; d.tried = d.tried || []; d.payouts = (d.payouts || []).filter(function (x) { return x.amount > 0; }); d.codes = d.codes || [];
+    var now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var R = { today: [day0, null, 'اليوم'], week: [new Date(day0 - 6 * 864e5), null, 'آخر 7 أيام'], month: [new Date(now.getFullYear(), now.getMonth(), 1), null, 'هذا الشهر'],
+      last: [new Date(now.getFullYear(), now.getMonth() - 1, 1), new Date(now.getFullYear(), now.getMonth(), 1), 'الشهر اللي قبل'], all: [null, null, 'الكل'] };
+    var rg = R[range], inR = function (iso) { var x = new Date(iso); return (!rg[0] || x >= rg[0]) && (!rg[1] || x < rg[1]); };
+    var paid = d.paid.filter(function (x) { return inR(x.at); }), tried = d.tried.filter(function (x) { return inR(x.at); }), un = tried.filter(function (x) { return !x.paid; });
+    var rev = paid.reduce(function (s, x) { return s + x.amount; }, 0), com = paid.reduce(function (s, x) { return s + x.commission; }, 0), T = d.totals || {};
+    // رسم بالأيام
+    var to = rg[1] || new Date(day0.getTime() + 864e5), from = rg[0] || new Date(day0.getTime() - 29 * 864e5);
+    if ((to - from) / 864e5 > 62) from = new Date(to.getTime() - 62 * 864e5);
+    var days = {}; for (var t = new Date(from); t < to; t = new Date(t.getTime() + 864e5)) days[ymd(t)] = 0;
+    paid.forEach(function (x) { var k = ymd(x.at); if (k in days) days[k]++; });
+    var ks = Object.keys(days), mx = Math.max.apply(null, ks.map(function (k) { return days[k]; }).concat([1]));
+    var chart = ks.length > 1 ? '<div class="chart">' + ks.map(function (k) { return '<i title="' + k + ': ' + days[k] + '" style="height:' + Math.max(3, Math.round(days[k] / mx * 100)) + '%"></i>'; }).join('') + '</div><div class="axis"><span>' + ks[0] + '</span><span>' + ks[ks.length - 1] + '</span></div>' : '';
+    $('#app').innerHTML =
+      '<div class="card"><h1>🤝 لوحة ' + esc(d.name) + '</h1><div class="muted">كودك: <b class="ltr">' + d.codes.map(esc).join(' · ') + '</b> · عمولتك <b>' + esc(d.pct) + '%</b> من المبلغ المدفوع بعد الخصم · آخر تحديث ' + at.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' }) + '</div></div>' +
+      '<div class="card"><b>💰 حسابك كامل</b><div class="tiles"><div class="tile"><small>عمولتك الكلية</small><b>' + money(T.commission) + '</b></div><div class="tile"><small>وصلك</small><b>' + money(T.paid_out) + '</b></div><div class="tile hi"><small>الباقي لك</small><b>' + money(T.balance) + '</b></div></div>' +
+        (d.payouts.length ? '<details style="margin-top:8px"><summary>الدفعات اللي وصلتك (' + d.payouts.length + ')</summary>' + d.payouts.map(function (x) { return '<div class="row"><span class="ltr">' + ymd(x.at) + '</span><b>' + money(x.amount) + '</b>' + (x.note ? '<span class="muted">' + esc(x.note) + '</span>' : '') + '</div>'; }).join('') + '</details>' : '') + '</div>' +
+      '<div class="card"><div class="seg">' + Object.keys(R).map(function (k) { return '<button data-r="' + k + '"' + (k === range ? ' class="on"' : '') + '>' + R[k][2] + '</button>'; }).join('') + '</div>' +
+        '<div class="tiles"><div class="tile"><small>جرّبوا الكود</small><b>' + tried.length + '</b></div><div class="tile"><small>اشتركوا</small><b>' + paid.length + '</b></div><div class="tile"><small>المبالغ</small><b>' + money(rev) + '</b></div><div class="tile hi"><small>عمولتك</small><b>' + money(com) + '</b></div></div>' +
+        chart +
+        (paid.length ? '<div style="margin-top:10px">' + paid.map(function (x) { return '<div class="row"><span class="ltr">' + ymd(x.at) + '</span><span>' + esc(x.pkg) + '</span><span class="ltr muted">' + esc(x.email) + '</span><b>' + money(x.amount) + '</b><span class="plus">+' + money(x.commission) + '</span></div>'; }).join('') + '</div>' : '<div class="muted" style="margin-top:10px">ما فيه اشتراكات بهالفترة</div>') + '</div>' +
+      (un.length ? '<div class="card"><b>⏳ حاولوا وما كمّلوا (' + un.length + ')</b><div class="muted">«طلع قبل يدفع» يعني فتح صفحة الدفع وطلع بدون ما يدخل البطاقة — ما انخصم منه شي.</div>' +
+        un.map(function (x) { return '<div class="row"><span><span class="ltr">' + ymd(x.at) + ' ' + new Date(x.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span> · ' + esc(x.pkg || '') + ' · <span class="ltr muted">' + esc(x.email || '') + '</span><div class="muted">' + esc(x.why || '') + (x.amount ? ' · ' + money(x.amount) : '') + '</div></span><span class="badge">' + esc(x.st || '') + '</span></div>'; }).join('') + '</div>' : '');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r]'); if (b && D) { range = b.getAttribute('data-r'); render(); }
+  });
+  $('#refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
